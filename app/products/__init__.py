@@ -8,4 +8,4 @@ products_bp = Blueprint(
     url_prefix='/product'
 )
 
-from . import views
+from . import views, models
