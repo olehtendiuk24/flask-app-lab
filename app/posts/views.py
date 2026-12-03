@@ -1,7 +1,7 @@
-from flask import render_template, request, redirect, url_for, flash, session
+from flask import render_template, request, redirect, url_for, flash
 from app import db
 from app.posts import post_bp
-from app.posts.models import Post
+from app.posts.models import Post, Tag
 from app.posts.forms import PostForm
 
 
@@ -16,14 +16,18 @@ def all_posts():
 def create_post():
     form = PostForm()
     if form.validate_on_submit():
-        author_name = session.get('username', 'Anonymous')
+        selected_tags = db.session.scalars(
+            db.select(Tag).where(Tag.id.in_(form.tags.data))
+        ).all() if form.tags.data else []
+
         new_post = Post(
             title=form.title.data,
             content=form.content.data,
             is_active=form.is_active.data,
             posted=form.publish_date.data,
             category=form.category.data,
-            author=author_name
+            user_id=form.author_id.data,
+            tags=selected_tags
         )
         db.session.add(new_post)
         db.session.commit()
@@ -48,10 +52,20 @@ def update_post(id):
 
     if request.method == 'GET':
         form.publish_date.data = post.posted
+        form.author_id.data = post.user_id
+        form.tags.data = [tag.id for tag in post.tags]
 
     if form.validate_on_submit():
-        form.populate_obj(post)
+        post.title = form.title.data
+        post.content = form.content.data
+        post.is_active = form.is_active.data
         post.posted = form.publish_date.data
+        post.category = form.category.data
+        post.user_id = form.author_id.data
+        post.tags = db.session.scalars(
+            db.select(Tag).where(Tag.id.in_(form.tags.data))
+        ).all() if form.tags.data else []
+
         db.session.commit()
         flash("Пост успішно оновлено!", "success")
         return redirect(url_for('posts.detail_post', id=post.id))

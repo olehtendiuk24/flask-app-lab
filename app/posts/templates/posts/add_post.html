@@ -11,14 +11,16 @@
 
                 {{ render_field(form.title) }}
                 {{ render_field(form.content) }}
+                {{ render_field(form.publish_date) }}
+                {{ render_field(form.category, class="form-select") }}
+                {{ render_field(form.author_id, class="form-select") }}
+                {{ render_field(form.author_id, class="form-select") }}
+                {{ render_field(form.tags, class="form-select") }}
 
                 <div class="form-check mb-3">
                     {{ form.is_active(class="form-check-input") }}
                     {{ form.is_active.label(class="form-check-label") }}
                 </div>
-
-                {{ render_field(form.publish_date) }}
-                {{ render_field(form.category, class="form-select") }}
 
                 <div class="d-flex gap-2 mt-3">
                     {{ form.submit(class="btn btn-primary") }}
