@@ -30,3 +30,5 @@ config = {
     'production': ProductionConfig,
     'default': DevelopmentConfig
 }
+
+SQLALCHEMY_ECHO = True

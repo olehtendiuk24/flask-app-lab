@@ -1,8 +1,11 @@
 from datetime import datetime
 from flask_wtf import FlaskForm
-from wtforms import StringField, TextAreaField, BooleanField, SelectField, SubmitField
+from wtforms import StringField, TextAreaField, BooleanField, SelectField, SelectMultipleField, SubmitField
 from wtforms.fields import DateTimeLocalField
 from wtforms.validators import DataRequired, Length
+from app import db
+from app.users.models import User
+from app.posts.models import Tag
 
 CATEGORIES = [
     ('news', 'News'),
@@ -36,4 +39,14 @@ class PostForm(FlaskForm):
         choices=CATEGORIES,
         validators=[DataRequired()]
     )
-    submit = SubmitField('Submit')
+    author_id = SelectField('Author', coerce=int, validators=[DataRequired()])
+    tags = SelectMultipleField('Tags', coerce=int)
+    submit = SubmitField('Add Post')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        authors = db.session.scalars(db.select(User).order_by(User.id)).all()
+        self.author_id.choices = [(a.id, a.username) for a in authors]
+
+        all_tags = db.session.scalars(db.select(Tag).order_by(Tag.id)).all()
+        self.tags.choices = [(t.id, t.name) for t in all_tags]
