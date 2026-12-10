@@ -18,16 +18,22 @@
         <li class="nav-item">
           <a class="nav-link" href="{{ url_for('products.list_products') }}">Товари</a>
         </li>
-        {% if session.get('username') %}
+        {% if current_user.is_authenticated %}
           <li class="nav-item">
-            <a class="nav-link text-info fw-bold" href="{{ url_for('users.profile') }}">Профіль ({{ session['username'] }})</a>
+            <a class="nav-link" href="{{ url_for('users.users_list') }}">Користувачі</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-warning" href="{{ url_for('users.logout') }}">Вийти</a>
+            <a class="nav-link text-info fw-bold" href="{{ url_for('users.account') }}">Account ({{ current_user.username }})</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-warning" href="{{ url_for('users.logout') }}">Logout</a>
           </li>
         {% else %}
           <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('users.login') }}">Вхід</a>
+            <a class="nav-link" href="{{ url_for('users.login') }}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('users.register') }}">Register</a>
           </li>
         {% endif %}
         <li class="nav-item">

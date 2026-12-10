@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card p-4 shadow-sm mb-3">
+    <h1 class="mb-3">Welcome, {{ current_user.username }}!</h1>
+    <p class="fs-5">You have successfully logged in to your profile.</p>
+    <p class="fs-5 text-muted">Email: {{ current_user.email }}</p>
+</div>
+
+<div class="d-flex gap-2">
+    <a href="{{ url_for('users.profile') }}" class="btn btn-outline-primary">Керування Cookies та темою</a>
+    <a href="{{ url_for('users.users_list') }}" class="btn btn-outline-secondary">Список користувачів</a>
+    <a href="{{ url_for('users.logout') }}" class="btn btn-danger ms-auto">Logout</a>
+</div>
+{% endblock %}
